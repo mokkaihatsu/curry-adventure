@@ -1,0 +1,543 @@
+:root {
+  --cream: #fff8dc;
+  --orange: #ef6c35;
+  --dark-orange: #cf4724;
+  --yellow: #f6c84a;
+  --green: #5d9461;
+  --brown: #4a3327;
+  --blue: #77aeb9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--brown);
+  font-family: "Hiragino Maru Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(246, 200, 74, 0.28), transparent 20rem),
+    repeating-linear-gradient(90deg, rgba(74, 51, 39, 0.035) 0 2px, transparent 2px 36px),
+    var(--cream);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.game-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 22px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.topbar h1,
+.dialog h2 {
+  margin: 2px 0 0;
+  font-size: clamp(28px, 5vw, 46px);
+  line-height: 1;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--brown);
+  border-radius: 50%;
+  color: var(--brown);
+  background: white;
+  box-shadow: 3px 3px 0 var(--brown);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hud-card {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 12px 16px;
+  border: 2px solid var(--brown);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 4px 4px 0 rgba(74, 51, 39, 0.16);
+}
+
+.hud-card span {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.hud-card strong {
+  color: var(--orange);
+  font-size: 28px;
+}
+
+.timer-card strong {
+  color: var(--brown);
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(220px, 0.8fr);
+  min-height: 520px;
+  overflow: hidden;
+  border: 3px solid var(--brown);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 7px 7px 0 rgba(74, 51, 39, 0.18);
+}
+
+.kitchen {
+  position: relative;
+  min-height: 520px;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
+    repeating-linear-gradient(0deg, transparent 0 54px, #d9c7a8 55px 56px),
+    repeating-linear-gradient(90deg, transparent 0 54px, #d9c7a8 55px 56px),
+    #f4dfb2;
+}
+
+.ticket {
+  position: relative;
+  width: min(310px, 56%);
+  min-height: 112px;
+  padding: 28px 20px 12px;
+  border: 2px solid var(--brown);
+  border-radius: 4px;
+  background: #fffef3;
+  box-shadow: 5px 5px 0 rgba(74, 51, 39, 0.15);
+  transform: rotate(-1deg);
+}
+
+.ticket-label {
+  position: absolute;
+  top: -10px;
+  left: 14px;
+  padding: 4px 10px;
+  border: 2px solid var(--brown);
+  border-radius: 99px;
+  background: var(--yellow);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ticket strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.order-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.order-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 99px;
+  background: #f1dfbc;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.pot-area {
+  position: absolute;
+  left: 50%;
+  bottom: 118px;
+  display: flex;
+  align-items: flex-end;
+  gap: 54px;
+  transform: translateX(-50%);
+}
+
+.pot {
+  position: relative;
+  width: 170px;
+  height: 112px;
+  border: 4px solid var(--brown);
+  border-radius: 18px 18px 60px 60px;
+  background: #3f5960;
+  box-shadow: inset 0 -18px 0 #2d4449;
+}
+
+.pot::before,
+.pot::after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  width: 46px;
+  height: 18px;
+  border: 4px solid var(--brown);
+  border-radius: 99px;
+  background: #3f5960;
+  z-index: -1;
+}
+
+.pot::before {
+  left: -42px;
+}
+
+.pot::after {
+  right: -42px;
+}
+
+.pot-rim {
+  position: absolute;
+  top: -15px;
+  left: -13px;
+  width: 188px;
+  height: 34px;
+  border: 4px solid var(--brown);
+  border-radius: 50%;
+  background: #82979a;
+}
+
+.curry {
+  position: absolute;
+  z-index: 2;
+  top: -8px;
+  left: 10px;
+  width: 142px;
+  height: 22px;
+  border-radius: 50%;
+  color: #8b421f;
+  background: #d48b32;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 21px;
+  overflow: hidden;
+}
+
+.plate {
+  display: grid;
+  width: 118px;
+  height: 46px;
+  place-items: center;
+  border: 4px solid var(--brown);
+  border-radius: 50%;
+  background: #fafafa;
+  box-shadow: inset 0 -7px 0 #dfe7e7;
+  transition: 180ms ease;
+}
+
+.plate.active {
+  width: 150px;
+  height: 58px;
+  background: var(--yellow);
+  transform: scale(1.04);
+}
+
+.ingredients {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.ingredient {
+  display: grid;
+  min-height: 76px;
+  place-items: center;
+  border: 2px solid var(--brown);
+  border-radius: 16px;
+  color: var(--brown);
+  background: white;
+  box-shadow: 3px 3px 0 rgba(74, 51, 39, 0.12);
+  transition: 120ms ease;
+}
+
+.ingredient:hover {
+  transform: translateY(-3px);
+}
+
+.ingredient.selected {
+  background: var(--yellow);
+  box-shadow: 0 0 0 4px rgba(246, 200, 74, 0.35);
+}
+
+.ingredient-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.ingredient-name {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 18px;
+  border-left: 3px solid var(--brown);
+  background: #fffbef;
+}
+
+.side-panel h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.selected-ingredients {
+  flex: 1;
+  min-height: 220px;
+  padding: 12px;
+  border: 2px dashed #c6ad7d;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.selected-ingredients p {
+  margin: 4px;
+  color: #927c5c;
+  text-align: center;
+}
+
+.selection-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 9px 10px;
+  border: 2px solid var(--brown);
+  border-radius: 10px;
+  background: white;
+  font-weight: 900;
+  animation: pop 160ms ease-out;
+}
+
+.serve-button,
+.start-button,
+.clear-button {
+  min-height: 52px;
+  border: 2px solid var(--brown);
+  border-radius: 12px;
+  font-weight: 900;
+  box-shadow: 4px 4px 0 var(--brown);
+}
+
+.serve-button {
+  margin-top: 14px;
+  color: white;
+  background: var(--orange);
+}
+
+.serve-button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.8);
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.clear-button {
+  margin-top: 10px;
+  background: white;
+}
+
+.feedback {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: 24px;
+  min-width: 220px;
+  padding: 12px 18px;
+  border: 2px solid var(--brown);
+  border-radius: 99px;
+  background: white;
+  font-weight: 900;
+  text-align: center;
+  box-shadow: 4px 4px 0 var(--brown);
+  transform: translate(-50%, 100px);
+  transition: 220ms ease;
+}
+
+.feedback.show {
+  transform: translate(-50%, 0);
+}
+
+.feedback.good {
+  background: var(--yellow);
+}
+
+.feedback.bad {
+  color: white;
+  background: #b94a3d;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(74, 51, 39, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.dialog {
+  width: min(460px, 100%);
+  padding: 36px;
+  border: 3px solid var(--brown);
+  border-radius: 22px;
+  background: var(--cream);
+  text-align: center;
+  box-shadow: 10px 10px 0 rgba(74, 51, 39, 0.5);
+}
+
+.dialog p:not(.eyebrow) {
+  margin: 18px 0 24px;
+  line-height: 1.7;
+}
+
+.start-button {
+  width: 100%;
+  color: white;
+  background: var(--orange);
+  font-size: 18px;
+}
+
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  .game-shell {
+    width: min(100% - 20px, 560px);
+  }
+
+  .hud-card {
+    min-height: 56px;
+    padding: 8px 10px;
+  }
+
+  .hud-card strong {
+    font-size: 22px;
+  }
+
+  .game-board {
+    grid-template-columns: 1fr;
+  }
+
+  .kitchen {
+    min-height: 500px;
+  }
+
+  .side-panel {
+    min-height: 220px;
+    border-top: 3px solid var(--brown);
+    border-left: 0;
+  }
+
+  .selected-ingredients {
+    min-height: 90px;
+  }
+
+  .ingredients {
+    grid-template-columns: repeat(5, minmax(58px, 1fr));
+  }
+
+  .ingredient {
+    min-height: 68px;
+  }
+
+  .pot-area {
+    bottom: 108px;
+    gap: 22px;
+  }
+
+  .pot {
+    width: 150px;
+  }
+
+  .pot-rim {
+    width: 168px;
+  }
+
+  .curry {
+    width: 122px;
+  }
+}
+
+@media (max-width: 430px) {
+  .topbar h1 {
+    font-size: 28px;
+  }
+
+  .ticket {
+    width: 64%;
+  }
+
+  .kitchen {
+    min-height: 470px;
+    padding: 16px;
+  }
+
+  .ingredients {
+    right: 8px;
+    bottom: 12px;
+    left: 8px;
+    gap: 4px;
+  }
+
+  .ingredient {
+    min-height: 64px;
+  }
+
+  .ingredient-icon {
+    font-size: 24px;
+  }
+
+  .ingredient-name {
+    font-size: 11px;
+  }
+
+  .pot-area {
+    bottom: 96px;
+  }
+
+  .plate {
+    width: 82px;
+  }
+
+  .plate.active {
+    width: 110px;
+  }
+}

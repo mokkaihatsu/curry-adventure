@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ef6c35" />
+    <title>カレー・ラッシュ！</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CURRY STAND</p>
+          <h1>カレー・ラッシュ！</h1>
+        </div>
+        <button id="soundButton" class="icon-button" type="button" aria-label="効果音を切り替え">♪</button>
+      </header>
+
+      <section class="hud" aria-label="ゲーム情報">
+        <div class="hud-card">
+          <span>スコア</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="hud-card">
+          <span>コンボ</span>
+          <strong id="combo">x1</strong>
+        </div>
+        <div class="hud-card timer-card">
+          <span>のこり</span>
+          <strong><span id="time">60</span>秒</strong>
+        </div>
+      </section>
+
+      <section class="game-board">
+        <div class="kitchen" aria-label="調理台">
+          <div class="ticket">
+            <span class="ticket-label">注文</span>
+            <strong id="orderText">カレーを作って！</strong>
+            <div id="orderIngredients" class="order-ingredients"></div>
+          </div>
+
+          <div class="pot-area">
+            <div id="pot" class="pot" aria-label="カレー鍋">
+              <div class="pot-rim"></div>
+              <div class="curry">カレー</div>
+            </div>
+            <div id="plate" class="plate" aria-label="皿">
+              <span id="plateText">皿</span>
+            </div>
+          </div>
+
+          <div id="ingredients" class="ingredients" aria-label="具材"></div>
+        </div>
+
+        <aside class="side-panel">
+          <h2>調理ぶくろ</h2>
+          <div id="selectedIngredients" class="selected-ingredients">
+            <p>具材をえらんでね</p>
+          </div>
+          <button id="serveButton" class="serve-button" type="button" disabled>
+            カレーを出す！
+          </button>
+          <button id="clearButton" class="clear-button" type="button">
+            ぜんぶ消す
+          </button>
+        </aside>
+      </section>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </main>
+
+    <div id="startScreen" class="overlay">
+      <div class="dialog">
+        <p class="eyebrow">KITCHEN CHALLENGE</p>
+        <h2>カレー・ラッシュ！</h2>
+        <p>注文に合う具材を選んで、60秒でたくさんカレーを作ろう。</p>
+        <button id="startButton" class="start-button" type="button">営業開始！</button>
+      </div>
+    </div>
+
+    <div id="endScreen" class="overlay hidden">
+      <div class="dialog">
+        <p class="eyebrow">CLOSING TIME</p>
+        <h2 id="resultTitle">営業終了！</h2>
+        <p id="resultText"></p>
+        <button id="restartButton" class="start-button" type="button">もう一度！</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
